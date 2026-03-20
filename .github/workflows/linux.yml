@@ -329,7 +329,7 @@ jobs:
               unset LD_LIBRARY_PATH
             fi
           
-            ./test-distribution.py dist/*.tar.zst
+            ./test-distribution.py --stdlib dist/*.tar.zst
           fi
         env:
           MATRIX_RUN: ${{ matrix.run }}
