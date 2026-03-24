@@ -625,6 +625,14 @@ if [[ -n "${PYTHON_MEETS_MINIMUM_VERSION_3_13}" && "${TARGET_TRIPLE}" == x86_64*
     PROFILE_TASK="${PROFILE_TASK} --ignore test.test_bytes.BytesTest.test_from_format"
 fi
 
+# Some tests aren't race friendly on freethreaded builds. Disable as a mitigation.
+if [[ -n "${CPYTHON_FREETHREADED}" ]]; then
+    PROFILE_TASK="${PROFILE_TASK} --ignore test.test_bytes.FreeThreadingTest.test_free_threading_bytearrayiter"
+    PROFILE_TASK="${PROFILE_TASK} --ignore test.test_hashlib.HashlibTestCase.test_threaded_hashing_fast"
+    PROFILE_TASK="${PROFILE_TASK} --ignore test.test_itertools.TestBasicOps.test_count_threading"
+    PROFILE_TASK="${PROFILE_TASK} --ignore test.test_itertools.TestBasicOps.test_count_with_step_threading"
+fi
+
 # ./configure tries to auto-detect whether it can build 128-bit and 256-bit SIMD helpers for HACL,
 # but on x86-64 that requires v2 and v3 respectively, and on arm64 the performance is bad as noted
 # in the comments, so just don't even try. (We should check if we can make this conditional)
